@@ -172,7 +172,7 @@ class _BaseDataset(abc.ABC, CommonBase):
         raise NotImplementedError()
 
     def submit(
-        self, client: "PortalClient", ignore_errors: bool = False, verbose: bool = False
+        self, client: "PortalClient", ignore_errors: bool = False, verbose: bool = False, find_existing: bool = True
     ) -> Dict:
         """
         Submit the dataset to a QCFractal server.
@@ -237,7 +237,7 @@ class _BaseDataset(abc.ABC, CommonBase):
         return collection.submit(
             tag=self.compute_tag,
             priority=self.priority,
-            # find_existing=find_existing
+            find_existing=find_existing
         )
 
     @abc.abstractmethod
